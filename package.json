@@ -1,0 +1,29 @@
+{
+  "name": "slimpng",
+  "version": "1.0.0",
+  "description": "Fast PNG compression CLI — like compress png in your terminal",
+  "type": "module",
+  "bin": {
+    "slimpng": "./bin/slimpng.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "png",
+    "compress",
+    "optimize",
+    "cli",
+    "image"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^15.0.0",
+    "globby": "^16.2.0",
+    "imagemin": "^9.0.1",
+    "imagemin-pngquant": "^10.0.0",
+    "ora": "^9.4.0",
+    "p-limit": "^7.3.0"
+  }
+}
