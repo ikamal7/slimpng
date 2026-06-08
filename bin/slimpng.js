@@ -27,7 +27,7 @@ const program = new Command();
 program
   .name('slimpng')
   .description('Fast PNG compression CLI')
-  .version('1.0.0');
+  .version('1.1.0');
 
 // ─── compress command ─────────────────────────────────────────────────────────
 
@@ -35,6 +35,7 @@ program
   .argument('<input...>', 'PNG files or directories to compress')
   .option('-o, --output <dir>', 'output directory (default: alongside source)')
   .option('-q, --quality <number>', 'compression quality 0–100 (default: 80)', '80')
+  .option('-c, --concurrency <number>', 'number of files to process at once (default: 4)', '4')
   .option('-r, --replace', 'overwrite original files instead of creating .min.png')
   .option('--no-banner', 'suppress the banner')
   .action(async (inputs, opts) => {
@@ -44,6 +45,12 @@ program
     const quality = parseInt(opts.quality, 10);
     if (isNaN(quality) || quality < 0 || quality > 100) {
       console.error(chalk.red('  ✖ Quality must be a number between 0 and 100'));
+      process.exit(1);
+    }
+
+    const concurrency = parseInt(opts.concurrency, 10);
+    if (isNaN(concurrency) || concurrency < 1) {
+      console.error(chalk.red('  ✖ Concurrency must be a positive number'));
       process.exit(1);
     }
 
@@ -64,11 +71,13 @@ program
     }
 
     console.log(
-      chalk.gray(`  Found ${chalk.white.bold(pngFiles.length)} PNG file(s) — quality: ${chalk.white.bold(quality)}\n`)
+      chalk.gray(
+        `  Found ${chalk.white.bold(pngFiles.length)} PNG file(s) — quality: ${chalk.white.bold(quality)} · concurrency: ${chalk.white.bold(concurrency)}\n`
+      )
     );
 
-    // ── Process files in parallel (max 4 concurrent) ────────────────────────
-    const limit = pLimit(4);
+    // ── Process files in parallel ───────────────────────────────────────────
+    const limit = pLimit(concurrency);
     const outputDir = opts.output ? path.resolve(opts.output) : null;
 
     const spinner = ora({ text: chalk.gray('  Compressing...'), spinner: 'dots' }).start();

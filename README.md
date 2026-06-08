@@ -28,6 +28,9 @@ slimpng ./images/ -o ./compressed/
 # Custom quality (0–100, default 80)
 slimpng image.png -q 60
 
+# Process more files at once (default 4)
+slimpng ./images/ -c 8
+
 # Overwrite originals
 slimpng ./images/ --replace
 ```
@@ -38,6 +41,7 @@ slimpng ./images/ --replace
 |------|-------------|---------|
 | `-o, --output <dir>` | Output directory | alongside source |
 | `-q, --quality <n>` | Quality 0–100 | `80` |
+| `-c, --concurrency <n>` | Files to process at once | `4` |
 | `-r, --replace` | Overwrite original files | `false` |
 | `--no-banner` | Suppress ASCII banner | — |
 
